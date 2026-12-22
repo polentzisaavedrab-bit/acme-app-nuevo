@@ -1,0 +1,281 @@
+:root {
+    --fondo: #f3f5f4;
+    --superficie: #ffffff;
+    --texto: #18211e;
+    --texto-suave: #54615c;
+    --borde: #cdd6d2;
+    --principal: #0b5d4b;
+    --principal-oscuro: #084536;
+    --exito-fondo: #dcefe7;
+    --error: #a32218;
+    --error-fondo: #fbe6e3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+h1, h2, h3, p, dl, ul {
+    margin: 0;
+}
+
+h1 {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+h2 {
+    font-size: 1.2rem;
+}
+
+h3 {
+    font-size: 1rem;
+}
+
+a {
+    color: var(--principal);
+}
+
+:focus-visible {
+    outline: 3px solid var(--principal);
+    outline-offset: 2px;
+}
+
+.marca {
+    color: var(--principal);
+    font-size: 1.2rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* Barra de navegación */
+.barra {
+    background: var(--superficie);
+    border-bottom: 1px solid var(--borde);
+}
+
+.barra-contenido {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 2rem;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+}
+
+.barra nav {
+    display: flex;
+    gap: 1.25rem;
+    margin-right: auto;
+}
+
+.barra nav a {
+    padding: 0.25rem 0;
+    color: var(--texto-suave);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.barra nav a:hover,
+.barra nav a[aria-current] {
+    color: var(--texto);
+    border-bottom-color: var(--principal);
+}
+
+/* Estructura de páginas */
+.pagina {
+    display: grid;
+    gap: 1.75rem;
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem;
+}
+
+.columnas {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.acceso {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 1.25rem;
+}
+
+.acceso .tarjeta {
+    width: 100%;
+    max-width: 26rem;
+}
+
+.tarjeta {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+}
+
+.encabezado-seccion {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+/* Perfil */
+.perfil {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--borde);
+}
+
+.perfil dt {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.perfil dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Logros */
+.lista-logros {
+    padding: 0;
+    list-style: none;
+}
+
+.lista-logros li {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--borde);
+}
+
+.lista-logros time {
+    color: var(--texto-suave);
+    font-variant-numeric: tabular-nums;
+}
+
+.lista-logros h3,
+.lista-logros p {
+    overflow-wrap: anywhere;
+}
+
+.lista-logros p {
+    white-space: pre-line;
+}
+
+.vacio {
+    padding: 1rem 0;
+    color: var(--texto-suave);
+}
+
+/* Formularios */
+form {
+    display: grid;
+    gap: 1rem;
+}
+
+.campo {
+    display: grid;
+    gap: 0.3rem;
+}
+
+label {
+    font-weight: 600;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 0.6rem 0.7rem;
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid #7d8b85;
+    border-radius: 5px;
+    font: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.ayuda,
+.alternativa {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+.error-campo {
+    color: var(--error);
+    font-size: 0.9rem;
+}
+
+.boton {
+    padding: 0.7rem 1rem;
+    background: var(--principal);
+    color: #ffffff;
+    border: 0;
+    border-radius: 5px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background: var(--principal-oscuro);
+}
+
+.boton-texto {
+    padding: 0.25rem 0;
+    background: none;
+    color: var(--texto-suave);
+    border: 0;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.aviso {
+    padding: 0.7rem 0.9rem;
+    border-radius: 5px;
+}
+
+.aviso.exito {
+    background: var(--exito-fondo);
+    color: var(--principal-oscuro);
+}
+
+.aviso.error {
+    background: var(--error-fondo);
+    color: var(--error);
+}
+
+@media (max-width: 46rem) {
+    .columnas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lista-logros li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.15rem;
+    }
+}

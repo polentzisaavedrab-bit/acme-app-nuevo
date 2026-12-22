@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/comunes :: cabecera('Logros')}"></head>
+<body>
+<header th:replace="~{fragmentos/comunes :: navegacion('logros')}"></header>
+<main class="pagina">
+    <h1>Mis logros</h1>
+    <p th:if="${mensaje}" th:text="${mensaje}" class="aviso exito" role="status"></p>
+
+    <div class="columnas">
+        <section>
+            <h2>Historial</h2>
+            <p th:if="${logros.isEmpty()}" class="vacio">Todavía no registras logros. Completa el formulario para agregar el primero.</p>
+            <th:block th:unless="${logros.isEmpty()}">
+                <ul th:replace="~{fragmentos/comunes :: listaLogros(${logros})}"></ul>
+            </th:block>
+        </section>
+
+        <section class="tarjeta">
+            <h2>Agregar logro</h2>
+            <form th:action="@{/logros}" th:object="${logroForm}" method="post">
+                <div class="campo">
+                    <label for="titulo">Título</label>
+                    <input type="text" th:field="*{titulo}" maxlength="100" required>
+                    <p class="error-campo" th:errors="*{titulo}"></p>
+                </div>
+                <div class="campo">
+                    <label for="fecha">Fecha</label>
+                    <input type="date" th:field="*{fecha}" th:max="${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}" required>
+                    <p class="error-campo" th:errors="*{fecha}"></p>
+                </div>
+                <div class="campo">
+                    <label for="descripcion">Descripción</label>
+                    <textarea th:field="*{descripcion}" rows="4" maxlength="500" required></textarea>
+                    <p class="error-campo" th:errors="*{descripcion}"></p>
+                </div>
+                <button type="submit" class="boton">Agregar logro</button>
+            </form>
+        </section>
+    </div>
+</main>
+</body>
+</html>

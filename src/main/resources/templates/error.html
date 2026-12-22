@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/comunes :: cabecera('Error')}"></head>
+<body class="acceso">
+<main class="tarjeta">
+    <p class="marca">ACME</p>
+    <h1 th:text="${status == 404 ? 'Página no encontrada' : 'No pudimos completar la solicitud'}">Error</h1>
+    <p th:text="${status == 404 ? 'La dirección no existe o cambió.' : 'Vuelve al inicio e inténtalo otra vez.'}"></p>
+    <a th:href="@{/dashboard}">Ir al inicio</a>
+</main>
+</body>
+</html>

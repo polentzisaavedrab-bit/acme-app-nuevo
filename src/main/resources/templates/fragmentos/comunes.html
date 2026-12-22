@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="cabecera(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | ACME'">ACME</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<header th:fragment="navegacion(activa)" class="barra">
+    <div class="barra-contenido">
+        <a class="marca" th:href="@{/dashboard}">ACME</a>
+        <nav aria-label="Principal">
+            <a th:href="@{/dashboard}" th:attr="aria-current=${activa == 'dashboard' ? 'page' : null}">Mi perfil</a>
+            <a th:href="@{/logros}" th:attr="aria-current=${activa == 'logros' ? 'page' : null}">Logros</a>
+        </nav>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="boton-texto">Cerrar sesión</button>
+        </form>
+    </div>
+</header>
+
+<ul th:fragment="listaLogros(logros)" class="lista-logros">
+    <li th:each="logro : ${logros}">
+        <time th:datetime="${logro.fecha}" th:text="${#temporals.format(logro.fecha, 'dd-MM-yyyy')}">01-01-2026</time>
+        <div>
+            <h3 th:text="${logro.titulo}">Título</h3>
+            <p th:text="${logro.descripcion}">Descripción</p>
+        </div>
+    </li>
+</ul>
+
+</body>
+</html>

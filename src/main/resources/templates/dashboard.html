@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos/comunes :: cabecera('Mi perfil')}"></head>
+<body>
+<header th:replace="~{fragmentos/comunes :: navegacion('dashboard')}"></header>
+<main class="pagina">
+    <h1 th:text="${usuario.nombreCompleto}">Nombre</h1>
+
+    <dl class="perfil">
+        <div>
+            <dt>Cargo</dt>
+            <dd th:text="${usuario.cargo}">Cargo</dd>
+        </div>
+        <div>
+            <dt>Correo</dt>
+            <dd th:text="${usuario.correo}">correo</dd>
+        </div>
+        <div>
+            <dt>Logros registrados</dt>
+            <dd th:text="${totalLogros}">0</dd>
+        </div>
+    </dl>
+
+    <section>
+        <div class="encabezado-seccion">
+            <h2>Logros recientes</h2>
+            <a th:href="@{/logros}">Ver y agregar logros</a>
+        </div>
+        <p th:if="${logrosRecientes.isEmpty()}" class="vacio">Todavía no registras logros. Agrega el primero desde la página Logros.</p>
+        <th:block th:unless="${logrosRecientes.isEmpty()}">
+            <ul th:replace="~{fragmentos/comunes :: listaLogros(${logrosRecientes})}"></ul>
+        </th:block>
+    </section>
+</main>
+</body>
+</html>
