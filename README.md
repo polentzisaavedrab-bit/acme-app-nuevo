@@ -106,8 +106,3 @@ erDiagram
     }
 ```
 
-## Informe técnico
-
-Consulta [Informe técnico ACME](entregables/Informe_Tecnico_ACME.pdf).
-
-La base local y los archivos de compilación se generan al ejecutar el proyecto y se excluyen del repositorio.
